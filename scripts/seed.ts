@@ -122,6 +122,7 @@ async function main() {
 			status: 'in-progress',
 			cardStyle: 'outline',
 			stack: ['React', 'TypeScript', 'Prisma', 'Neon'],
+			hidden: true,
 		},
 		{
 			_id: 'project-plot-studio',
@@ -200,7 +201,7 @@ async function main() {
 			_id: 'workPage',
 			_type: 'workPage',
 			seoTitle: 'Work',
-			seoDescription: 'What Mark Stenquist is building: VisualBoston, GardenMates, AI workflows and web apps.',
+			seoDescription: 'What Mark Stenquist is building: VisualBoston, AI workflows and web apps.',
 			kicker: '// work',
 			headline: ['Building for the web', 'since 2009'],
 			intro: 'I lead engineering at VisualBoston. These days that means web products and AI workflows, built by a small senior team.',

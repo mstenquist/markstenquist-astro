@@ -6,7 +6,6 @@
 //   data-tilt              rotate in 3D toward the pointer
 //   data-magnetic          lean toward the pointer while hovered
 //   data-progress          width tracks how far the page has been read
-//   data-timeline          its .timeline-fill grows as the section scrolls in
 //   data-cursor="crosshair" area where the cursor is the x/y crosshair; elsewhere it is a dot
 //   data-cursor-invert     blue areas where the dot turns white
 //   data-cursor-plain      white elements inside those areas, where it turns blue again
@@ -32,7 +31,6 @@ const layers: Layer[] = [...document.querySelectorAll<HTMLElement>('[data-parall
 	offsetY: 0,
 }));
 const progressBars = [...document.querySelectorAll<HTMLElement>('[data-progress]')];
-const timelines = [...document.querySelectorAll<HTMLElement>('[data-timeline]')];
 
 const pointer = { x: -100, y: -100, px: 0, py: 0 };
 let queued = false;
@@ -62,14 +60,6 @@ function frame() {
 		const max = Math.max(1, document.documentElement.scrollHeight - vh);
 		const pct = Math.min(100, (window.scrollY / max) * 100);
 		for (const bar of progressBars) bar.style.width = `${pct}%`;
-	}
-
-	for (const timeline of timelines) {
-		const fill = timeline.querySelector<HTMLElement>('.timeline-fill');
-		if (!fill) continue;
-		const rect = timeline.getBoundingClientRect();
-		const pct = reduceMotion ? 100 : Math.max(8, Math.min(100, ((vh * 0.9 - rect.top) / (vh * 0.6)) * 100));
-		fill.style.width = `${pct}%`;
 	}
 }
 

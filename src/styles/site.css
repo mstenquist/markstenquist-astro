@@ -669,7 +669,7 @@ a.terminal-row:hover {
 }
 
 .timeline-fill {
-	width: 8%;
+	width: 100%;
 	background: var(--blue);
 }
 

@@ -66,8 +66,18 @@ export const project = defineType({
 		}),
 		defineField({ name: 'watermark', type: 'string', description: 'Large faint text in the dark card, e.g. "vb_".' }),
 		defineField({ name: 'stack', type: 'array', of: [defineArrayMember({ type: 'string' })], options: { layout: 'tags' } }),
+		defineField({
+			name: 'hidden',
+			title: 'Hide from site',
+			type: 'boolean',
+			description: 'Keeps the project out of every list on the site without removing it from them.',
+			initialValue: false,
+		}),
 	],
-	preview: { select: { title: 'name', subtitle: 'summary' } },
+	preview: {
+		select: { title: 'name', subtitle: 'summary', hidden: 'hidden' },
+		prepare: ({ title, subtitle, hidden }) => ({ title: hidden ? `${title} (hidden)` : title, subtitle }),
+	},
 });
 
 export const siteSettings = defineType({

@@ -128,12 +128,12 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 }
 
 export function getHomePage() {
-	return sanityClient.fetch<HomePage | null>(`*[_id == "homePage"][0]{ ..., nowProjects[]->{ ${projectFields} } }`);
+	return sanityClient.fetch<HomePage | null>(`*[_id == "homePage"][0]{ ..., nowProjects[!(@->hidden == true)]->{ ${projectFields} } }`);
 }
 
 export function getWorkPage() {
 	return sanityClient.fetch<WorkPage | null>(
-		`*[_id == "workPage"][0]{ ..., projects[]->{ ${projectFields} }, writingPosts[]->{ ${postFields} } }`,
+		`*[_id == "workPage"][0]{ ..., projects[!(@->hidden == true)]->{ ${projectFields} }, writingPosts[]->{ ${postFields} } }`,
 	);
 }
 
