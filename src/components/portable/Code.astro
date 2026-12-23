@@ -1,0 +1,51 @@
+---
+import { Code as Shiki } from 'astro:components';
+
+interface Props {
+	node: { code?: string; language?: string; filename?: string };
+}
+
+const { node } = Astro.props;
+
+// Studio language values mapped to Shiki grammars. Shiki has no GROQ grammar; JavaScript's
+// highlighting of strings, numbers and operators reads well enough for it.
+const languages: Record<string, string> = {
+	ts: 'ts', tsx: 'tsx', js: 'js', jsx: 'jsx', astro: 'astro', css: 'css', html: 'html', json: 'json',
+	sh: 'bash', bash: 'bash', shell: 'bash', python: 'python', sql: 'sql', md: 'markdown', yaml: 'yaml', groq: 'js',
+};
+const requested = (node.language ?? 'text').toLowerCase();
+const lang = languages[requested] ?? 'plaintext';
+const label = node.filename || (requested === 'text' ? '' : requested);
+---
+
+{
+	node.code && (
+		<figure class="code-block">
+			<figcaption class="terminal-bar">
+				<i />
+				<i />
+				<i />
+				{label && <span>{label}</span>}
+				<button type="button" class="code-copy" data-copy-code aria-label="Copy code">
+					copy
+				</button>
+			</figcaption>
+			<Shiki code={node.code.replace(/\n+$/, '')} lang={lang as any} theme="tokyo-night" />
+		</figure>
+	)
+}
+
+<script>
+	document.addEventListener('click', async (event) => {
+		const button = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-copy-code]');
+		const code = button?.closest('.code-block')?.querySelector('pre code');
+		if (!button || !code) return;
+		try {
+			await navigator.clipboard.writeText(code.textContent ?? '');
+			button.textContent = 'copied';
+		} catch {
+			button.textContent = 'failed';
+		}
+		setTimeout(() => (button.textContent = 'copy'), 1600);
+	});
+</script>

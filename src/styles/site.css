@@ -1211,6 +1211,79 @@ a.terminal-row:hover {
 	font-size: 0.85em;
 }
 
+/* Code blocks: the terminal component, holding Shiki output. */
+
+.prose .code-block {
+	margin: 32px 0;
+	border-radius: 16px;
+	background: var(--ink);
+	overflow: hidden;
+}
+
+.code-block .terminal-bar {
+	margin: 0;
+	padding: 12px 16px;
+	color: #8a93b5;
+}
+
+.code-block .terminal-bar span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.code-copy {
+	margin-left: auto;
+	padding: 4px 10px;
+	border: 1px solid #2a3150;
+	border-radius: 999px;
+	background: none;
+	color: #8a93b5;
+	font: inherit;
+	cursor: pointer;
+	transition:
+		color 0.2s ease,
+		border-color 0.2s ease;
+}
+
+.code-copy:hover,
+.code-copy:focus-visible {
+	color: #8ea0ff;
+	border-color: #8ea0ff;
+}
+
+.code-block pre.astro-code {
+	margin: 0;
+	padding: 20px 24px;
+	/* Shiki inlines the theme background; the block uses the site's ink instead. */
+	background-color: var(--ink) !important;
+	overflow-x: auto;
+	font-family: var(--font-mono);
+	font-size: 14px;
+	line-height: 1.65;
+	tab-size: 2;
+	scrollbar-color: #2a3150 transparent;
+}
+
+.code-block pre code {
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	font-size: inherit;
+}
+
+@media (max-width: 560px) {
+	.prose .code-block {
+		margin-inline: calc(var(--gutter) * -1);
+		border-radius: 0;
+	}
+	.code-block pre.astro-code {
+		padding: 16px var(--gutter);
+		font-size: 13px;
+	}
+}
+
 .prose ul,
 .prose ol {
 	margin: 0 0 24px;

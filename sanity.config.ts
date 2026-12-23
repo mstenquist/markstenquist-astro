@@ -1,6 +1,7 @@
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
+import { codeInput } from '@sanity/code-input';
 import { schemaTypes, singletonTypes } from './sanity/schemaTypes';
 
 // The embedded Studio reads Astro's import.meta.env; the Sanity CLI runs in Node and reads process.env.
@@ -35,6 +36,7 @@ export default defineConfig({
 					]),
 		}),
 		visionTool(),
+		codeInput(),
 	],
 	schema: {
 		types: schemaTypes,
