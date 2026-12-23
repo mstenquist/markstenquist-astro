@@ -14,7 +14,10 @@
     "@astrojs/react": "^4.4.2",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
     "@portabletext/types": "^4.0.2",
+    "@resvg/resvg-js": "^2.6.2",
     "@sanity/astro": "^3.5.1",
     "@sanity/client": "^7.27.0",
     "@sanity/image-url": "^2.1.1",
@@ -25,6 +28,7 @@
     "react-dom": "^19.3.1",
     "react-is": "^19.3.1",
     "sanity": "^6.20.0",
+    "satori": "^0.67.1",
     "styled-components": "^6.6.0"
   },
   "devDependencies": {
