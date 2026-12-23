@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -19,20 +20,42 @@ interface Props {
 
 const { settings, title, description, image, type, progress, grid = true, schema, publishedAt, updatedAt } = Astro.props;
 const pageTitle = title ? `${title} | ${settings.name}` : (settings.seoTitle ?? settings.name);
+
+// Page-to-page motion: the header and footer hold still while the page content crossfades and rises.
+// Astro turns all of it off under prefers-reduced-motion.
+const pageIn = {
+	forwards: {
+		old: { name: 'page-out', duration: '160ms', easing: 'ease-in', fillMode: 'both' },
+		new: { name: 'page-in', duration: '340ms', delay: '60ms', easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fillMode: 'both' },
+	},
+	backwards: {
+		old: { name: 'page-out', duration: '160ms', easing: 'ease-in', fillMode: 'both' },
+		new: { name: 'page-in-back', duration: '340ms', delay: '60ms', easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fillMode: 'both' },
+	},
+};
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={pageTitle} description={description ?? settings.seoDescription ?? ''} {settings} {image} {type} {schema} {publishedAt} {updatedAt} />
+		<ClientRouter />
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Skip to content</a>
+		<!-- Not persisted: it is re-rendered per page so aria-current and the progress bar stay right. -->
 		<Header {settings} {progress} />
-		<main id="main" class:list={{ 'grid-bg': grid }}>
+		<main id="main" class:list={{ 'grid-bg': grid }} transition:name="main" transition:animate={pageIn}>
 			<slot />
 		</main>
 		<Footer {settings} />
+		<!-- Custom cursor (shown by motion.ts on fine pointers); kept across navigations. -->
+		<div class="cursor" aria-hidden="true" transition:persist="cursor">
+			<div class="cursor-x"></div>
+			<div class="cursor-y"></div>
+			<div class="cursor-chip"></div>
+			<div class="cursor-dot"><span></span></div>
+		</div>
 		<script>
 			import '../scripts/motion';
 		</script>

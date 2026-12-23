@@ -12,7 +12,7 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) => href.startsWith('/') && href !== '/' && path.startsWith(href.replace(/\/$/, ''));
 ---
 
-<header class="site-header">
+<header class="site-header" transition:name="site-header" transition:animate="none">
 	<div class="container">
 		<a class="logo" href="/">
 			{settings.logoMark && <span class="logo-mark" aria-hidden="true">{settings.logoMark}</span>}

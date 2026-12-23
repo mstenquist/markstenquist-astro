@@ -21,7 +21,7 @@ const [latest] = posts;
 		</div>
 		<aside>
 			{page?.intro && <p>{page.intro}</p>}
-			<a class="rss" href="/rss.xml">RSS feed</a>
+			<a class="rss" href="/rss.xml" data-astro-reload>RSS feed</a>
 		</aside>
 	</section>
 
@@ -33,7 +33,7 @@ const [latest] = posts;
 						<span class="mono">
 							latest · {formatDate(latest.publishedAt)} · {readingTime(latest.wordCount)}
 						</span>
-						<strong>{latest.title}</strong>
+						<strong transition:name={`post-title-${latest.slug}`}>{latest.title}</strong>
 						<span>{latest.description}</span>
 					</span>
 					<span class="round-go" aria-hidden="true" data-cursor-plain>
@@ -48,7 +48,7 @@ const [latest] = posts;
 		posts.length ? (
 			<section class="container" style="padding-block: 24px 120px">
 				{page?.listKicker && <p class="kicker" style="margin-bottom: 20px">{page.listKicker}</p>}
-				<PostRows {posts} />
+				<PostRows {posts} skipMorph={latest?.slug} />
 			</section>
 		) : (
 			<section class="container" style="padding-bottom: 120px">

@@ -10,7 +10,7 @@ const { settings } = Astro.props;
 const [first, ...rest] = settings.footerButtons ?? [];
 ---
 
-<footer class="site-footer" id="contact" data-cursor-invert>
+<footer class="site-footer" id="contact" data-cursor-invert transition:name="site-footer" transition:animate="none">
 	<div class="container">
 		{settings.footerHeading && <h2>{settings.footerHeading}</h2>}
 		<div class="btn-row">

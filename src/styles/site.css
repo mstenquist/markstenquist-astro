@@ -1408,6 +1408,54 @@ a.terminal-row:hover {
 	text-decoration: underline;
 }
 
+/* Page transitions (Astro <ClientRouter />; animations are wired up in layouts/Site.astro) */
+
+@keyframes page-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+}
+
+@keyframes page-in-back {
+	from {
+		opacity: 0;
+		transform: translateY(-14px);
+	}
+}
+
+/* A post title morphing between the blog list and the post: keep the text unstretched, pinned top-left. */
+::view-transition-old(*),
+::view-transition-new(*) {
+	height: 100%;
+	object-fit: none;
+	object-position: left top;
+}
+
+::view-transition-group(*) {
+	animation-duration: 0.42s;
+	animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Titles with no partner on the other page (the posts you did not click) move with the page content. */
+::view-transition-old(*):only-child {
+	animation: page-out 160ms ease-in both;
+}
+
+::view-transition-new(*):only-child {
+	animation: page-in 340ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both;
+}
+
+[data-astro-transition='back']::view-transition-new(*):only-child {
+	animation-name: page-in-back;
+}
+
 /* Motion is opt-out */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1419,5 +1467,10 @@ a.terminal-row:hover {
 	*::after {
 		animation: none !important;
 		transition: none !important;
+	}
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
 	}
 }

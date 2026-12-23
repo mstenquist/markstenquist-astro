@@ -1,5 +1,6 @@
 ---
-// An <a> that opens off-site links in a new tab.
+// An <a> that opens off-site links in a new tab, and gives the Sanity Studio (/admin) and
+// non-page files (RSS, llms.txt) a full page load instead of a client-side transition.
 import type { HTMLAttributes } from 'astro/types';
 import { isExternal } from '../lib/sanity';
 
@@ -7,6 +8,7 @@ type Props = HTMLAttributes<'a'> & { href: string };
 
 const { href, ...rest } = Astro.props;
 const external = isExternal(href);
+const reload = !external && (/^\/admin(\/|$|\?|#)/.test(href) || /\.(xml|txt|json|pdf)([?#]|$)/.test(href));
 ---
 
-<a href={href} {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}} {...rest}><slot /></a>
+<a href={href} {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}} {...reload ? { 'data-astro-reload': true } : {}} {...rest}><slot /></a>
