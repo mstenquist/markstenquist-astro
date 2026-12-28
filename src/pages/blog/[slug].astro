@@ -57,7 +57,7 @@ const shareImage = new URL(`/og/${post.slug}.png`, Astro.site).href;
 	<section class="post-hero grid-bg">
 		<div class="container">
 			<a class="back" href="/blog/">← All writing</a>
-			<h1 class="display" data-parallax="-0.1" data-parallax-max="60" transition:name={`post-title-${post.slug}`}>{post.title}</h1>
+			<h1 class="display" data-parallax="-0.1" data-parallax-max="60">{post.title}</h1>
 			<p class="lead">{post.description}</p>
 			<div class="byline">
 				<img src={avatar} alt="" width="44" height="44" />

@@ -5,11 +5,9 @@ interface Props {
 	posts: PostSummary[];
 	dateStyle?: 'short' | 'long';
 	showDescription?: boolean;
-	/** A post whose title morph is carried by another element on the page (view-transition names must be unique). */
-	skipMorph?: string;
 }
 
-const { posts, dateStyle = 'long', showDescription = true, skipMorph } = Astro.props;
+const { posts, dateStyle = 'long', showDescription = true } = Astro.props;
 ---
 
 <div class="rows">
@@ -18,7 +16,7 @@ const { posts, dateStyle = 'long', showDescription = true, skipMorph } = Astro.p
 			<a class="row" href={`/blog/${post.slug}/`}>
 				<span class="date">{formatDate(post.publishedAt, dateStyle)}</span>
 				<span class="title">
-					{post.slug === skipMorph ? <strong>{post.title}</strong> : <strong transition:name={`post-title-${post.slug}`}>{post.title}</strong>}
+					<strong>{post.title}</strong>
 					{showDescription && <span>{post.description}</span>}
 				</span>
 				<span class="go-arrow" aria-hidden="true">

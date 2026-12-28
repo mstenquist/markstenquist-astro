@@ -33,7 +33,7 @@ const [latest] = posts;
 						<span class="mono">
 							latest · {formatDate(latest.publishedAt)} · {readingTime(latest.wordCount)}
 						</span>
-						<strong transition:name={`post-title-${latest.slug}`}>{latest.title}</strong>
+						<strong>{latest.title}</strong>
 						<span>{latest.description}</span>
 					</span>
 					<span class="round-go" aria-hidden="true" data-cursor-plain>
@@ -48,7 +48,7 @@ const [latest] = posts;
 		posts.length ? (
 			<section class="container" style="padding-block: 24px 120px">
 				{page?.listKicker && <p class="kicker" style="margin-bottom: 20px">{page.listKicker}</p>}
-				<PostRows {posts} skipMorph={latest?.slug} />
+				<PostRows {posts} />
 			</section>
 		) : (
 			<section class="container" style="padding-bottom: 120px">
